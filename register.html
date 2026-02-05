@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - NCC Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-blue-100">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-800 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">N</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">NCC Management</h1>
+                        <p class="text-xs text-gray-500">National Cadet Corps</p>
+                    </div>
+                </a>
+
+                <!-- Home Button -->
+                <a href="index.html" class="px-4 py-2 text-blue-600 hover:text-blue-800 transition font-semibold">← Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="min-h-screen flex items-center justify-center py-12 px-4">
+        <div class="w-full max-w-2xl">
+            <!-- Registration Card -->
+            <div class="bg-white rounded-2xl shadow-2xl p-8 fade-in-left">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Join NCC</h2>
+                    <p class="text-gray-600">Create your account to get started</p>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="registrationForm" class="space-y-5">
+                    <!-- First Row: First Name & Last Name -->
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="firstName" class="block text-sm font-semibold text-gray-700 mb-2">First Name</label>
+                            <input 
+                                type="text" 
+                                id="firstName" 
+                                name="firstName" 
+                                placeholder="John"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 transition duration-200"
+                                required
+                            >
+                            <small class="text-red-500 hidden" id="firstNameError">First name is required</small>
+                        </div>
+
+                        <div>
+                            <label for="lastName" class="block text-sm font-semibold text-gray-700 mb-2">Last Name</label>
+                            <input 
+                                type="text" 
+                                id="lastName" 
+                                name="lastName" 
+                                placeholder="Doe"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 transition duration-200"
+                                required
+                            >
+                            <small class="text-red-500 hidden" id="lastNameError">Last name is required</small>
+                        </div>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="your.email@example.com"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 transition duration-200"
+                            required
+                        >
+                        <small class="text-red-500 hidden" id="emailError">Please enter a valid email</small>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            name="phone" 
+                            placeholder="+91 XXXXX XXXXX"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 transition duration-200"
+                            required
+                        >
+                        <small class="text-red-500 hidden" id="phoneError">Please enter a valid phone number</small>
+                    </div>
+
+                    <!-- Second Row: Enrollment Number & Regiment -->
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="enrollment" class="block text-sm font-semibold text-gray-700 mb-2">Enrollment Number</label>
+                            <input 
+                                type="text" 
+                                id="enrollment" 
+                                name="enrollment" 
+                                placeholder="NCC-2026-001"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 transition duration-200"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="regiment" class="block text-sm font-semibold text-gray-700 mb-2">Regiment</label>
+                            <select 
+                                id="regiment" 
+                                name="regiment" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 transition duration-200"
+                                required
+                            >
+                                <option value="">Select Regiment</option>
+                                <option value="Army">Army</option>
+                                <option value="Navy">Navy</option>
+                                <option value="Air">Air Force</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div>
+                        <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="••••••••"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 transition duration-200"
+                                required
+                            >
+                            <button 
+                                type="button" 
+                                id="togglePassword" 
+                                class="absolute right-3 top-3 text-gray-600 hover:text-blue-600 transition"
+                            >
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                                    <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <small class="text-red-500 hidden" id="passwordError">Password must be at least 8 characters with uppercase, lowercase, and number</small>
+                        <div class="mt-2 flex items-center gap-2">
+                            <div id="passwordStrength" class="flex-1 h-2 bg-gray-300 rounded-full overflow-hidden">
+                                <div id="strengthBar" class="h-full w-0 bg-red-500 transition-all duration-300"></div>
+                            </div>
+                            <span id="strengthText" class="text-xs font-semibold text-gray-600">Weak</span>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-2">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            placeholder="••••••••"
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 transition duration-200"
+                            required
+                        >
+                        <small class="text-red-500 hidden" id="confirmPasswordError">Passwords do not match</small>
+                    </div>
+
+                    <!-- Terms & Conditions -->
+                    <div class="flex items-start gap-3 p-3 bg-blue-50 rounded-lg">
+                        <input 
+                            type="checkbox" 
+                            id="terms" 
+                            class="w-4 h-4 text-blue-600 rounded cursor-pointer mt-1"
+                            required
+                        >
+                        <label for="terms" class="text-sm text-gray-700 cursor-pointer">
+                            I agree to the <a href="#" class="text-blue-600 font-semibold hover:underline">Terms of Service</a> and <a href="#" class="text-blue-600 font-semibold hover:underline">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <!-- Register Button -->
+                    <button 
+                        type="submit" 
+                        class="w-full py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold rounded-lg hover:from-blue-700 hover:to-blue-800 transition transform hover:scale-105 duration-200 shadow-lg"
+                    >
+                        Create Account
+                    </button>
+
+                    <!-- Form Error Message -->
+                    <div id="formError" class="hidden p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm"></div>
+                </form>
+
+                <!-- Divider -->
+                <div class="my-6 flex items-center">
+                    <div class="flex-1 border-t border-gray-300"></div>
+                    <span class="px-3 text-gray-500 text-sm">OR</span>
+                    <div class="flex-1 border-t border-gray-300"></div>
+                </div>
+
+                <!-- Social Registration Options -->
+                <div class="space-y-3">
+                    <button type="button" id="githubRegisterBtn" class="w-full py-3 border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-50 transition flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+                        </svg>
+                        Sign up with GitHub
+                    </button>
+                    <button type="button" id="googleRegisterBtn" class="w-full py-3 border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-50 transition flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                        </svg>
+                        Sign up with Google
+                    </button>
+                </div>
+
+                <!-- Login Link -->
+                <p class="mt-6 text-center text-gray-600">
+                    Already have an account? 
+                    <a href="login.html" class="text-blue-600 font-semibold hover:text-blue-800 transition">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Password Strength Checker
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+
+            let strength = 0;
+            let strengthLevel = 'Weak';
+            let strengthColor = 'bg-red-500';
+
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[@$!%*?&]/.test(password)) strength++;
+
+            if (strength === 1) {
+                strengthLevel = 'Weak';
+                strengthColor = 'bg-red-500';
+                strengthBar.style.width = '20%';
+            } else if (strength === 2 || strength === 3) {
+                strengthLevel = 'Fair';
+                strengthColor = 'bg-yellow-500';
+                strengthBar.style.width = '50%';
+            } else if (strength === 4) {
+                strengthLevel = 'Good';
+                strengthColor = 'bg-blue-500';
+                strengthBar.style.width = '75%';
+            } else if (strength === 5) {
+                strengthLevel = 'Strong';
+                strengthColor = 'bg-green-500';
+                strengthBar.style.width = '100%';
+            }
+
+            strengthBar.className = `h-full ${strengthColor} transition-all duration-300`;
+            strengthText.textContent = strengthLevel;
+        });
+
+        // Registration Form Handling
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            const formError = document.getElementById('formError');
+
+            // Reset errors
+            document.querySelectorAll('.text-red-500').forEach(el => el.classList.add('hidden'));
+            formError.classList.add('hidden');
+
+            let hasError = false;
+
+            // Validate first name
+            if (!firstName) {
+                document.getElementById('firstNameError').classList.remove('hidden');
+                hasError = true;
+            }
+
+            // Validate last name
+            if (!lastName) {
+                document.getElementById('lastNameError').classList.remove('hidden');
+                hasError = true;
+            }
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').classList.remove('hidden');
+                hasError = true;
+            }
+
+            // Validate phone
+            const phoneRegex = /^[\d\s\-\+]+$/;
+            if (!phoneRegex.test(phone) || phone.length < 10) {
+                document.getElementById('phoneError').classList.remove('hidden');
+                hasError = true;
+            }
+
+            // Validate password
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            if (!passwordRegex.test(password)) {
+                document.getElementById('passwordError').classList.remove('hidden');
+                hasError = true;
+            }
+
+            // Validate password match
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').classList.remove('hidden');
+                hasError = true;
+            }
+
+            // Validate terms
+            if (!terms) {
+                formError.textContent = 'Please agree to the Terms of Service and Privacy Policy';
+                formError.classList.remove('hidden', 'bg-green-100', 'border-green-400', 'text-green-700');
+                formError.classList.add('bg-red-100', 'border-red-400', 'text-red-700');
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            // Store registration data
+            const registrationData = {
+                firstName,
+                lastName,
+                email,
+                phone,
+                enrollment: document.getElementById('enrollment').value,
+                regiment: document.getElementById('regiment').value,
+                registeredAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('nccRegistration', JSON.stringify(registrationData));
+
+            // Show success message
+            formError.textContent = '✓ Registration successful! Redirecting to login...';
+            formError.classList.remove('hidden');
+            formError.classList.add('bg-green-100', 'border-green-400', 'text-green-700');
+
+            // Redirect to login
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        });
+
+        // Password Visibility Toggle
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+            } else {
+                passwordInput.type = 'password';
+            }
+        });
+    </script>
+</body>
+</html>

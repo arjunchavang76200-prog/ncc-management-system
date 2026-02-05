@@ -1,0 +1,291 @@
+<!-- 
+NCC Attendance System - Test Data Setup
+This file helps setup example data for testing the attendance system.
+Open in browser to populate sample attendance records.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Data Setup - NCC Attendance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-blue-100 min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-8">
+            <h1 class="text-4xl font-bold text-blue-600 mb-2">📊 Test Data Setup</h1>
+            <p class="text-gray-600 mb-8">Generate sample attendance records for testing</p>
+
+            <div class="space-y-6">
+                <!-- Buttons -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="generateSampleData()" class="px-6 py-4 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 transition">
+                        ✅ Generate Sample Data
+                    </button>
+                    <button onclick="generateWeekData()" class="px-6 py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition">
+                        📅 Generate Week of Data
+                    </button>
+                    <button onclick="generateMonthData()" class="px-6 py-4 bg-purple-600 text-white font-bold rounded-xl hover:bg-purple-700 transition">
+                        📈 Generate Month of Data
+                    </button>
+                    <button onclick="clearData()" class="px-6 py-4 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition">
+                        🗑️ Clear All Data
+                    </button>
+                </div>
+
+                <!-- Status Display -->
+                <div id="status" class="hidden bg-green-50 border-2 border-green-600 rounded-xl p-6">
+                    <p class="text-green-800 font-semibold text-lg">✅ Data Generated Successfully!</p>
+                    <p id="statusText" class="text-green-700 mt-2"></p>
+                </div>
+
+                <!-- Info Box -->
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded">
+                    <h3 class="font-bold text-blue-900 mb-2">ℹ️ What This Does</h3>
+                    <ul class="text-blue-800 space-y-1">
+                        <li>✓ Creates sample attendance records in localStorage</li>
+                        <li>✓ Generates cadet roster (15 default cadets)</li>
+                        <li>✓ Adds realistic attendance data for testing</li>
+                        <li>✓ Data persists across page reloads</li>
+                        <li>✓ Can be viewed in attendance-records.html</li>
+                    </ul>
+                </div>
+
+                <!-- Data Preview -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="font-bold text-gray-800 mb-4">📋 Current Data Status</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-lg border-2 border-gray-200">
+                            <p class="text-gray-600 text-sm">Attendance Records</p>
+                            <p id="recordCount" class="text-2xl font-bold text-blue-600">0</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border-2 border-gray-200">
+                            <p class="text-gray-600 text-sm">Cadet Roster</p>
+                            <p id="rosterCount" class="text-2xl font-bold text-green-600">0</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border-2 border-gray-200">
+                            <p class="text-gray-600 text-sm">Total Present</p>
+                            <p id="totalPresent" class="text-2xl font-bold text-emerald-600">0</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border-2 border-gray-200">
+                            <p class="text-gray-600 text-sm">Total Absent</p>
+                            <p id="totalAbsent" class="text-2xl font-bold text-rose-600">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="bg-yellow-50 border-l-4 border-yellow-600 p-6 rounded">
+                    <h3 class="font-bold text-yellow-900 mb-2">📝 Instructions</h3>
+                    <ol class="text-yellow-800 space-y-2 list-decimal list-inside">
+                        <li>Click one of the buttons above to generate test data</li>
+                        <li>You'll see a success message once data is generated</li>
+                        <li>Go to <strong>attendance-records.html</strong> to view</li>
+                        <li>All features will work (filters, charts, export)</li>
+                        <li>Click "Clear All Data" to reset everything</li>
+                    </ol>
+                </div>
+
+                <!-- Links -->
+                <div class="bg-white border-2 border-gray-300 rounded-xl p-6">
+                    <h3 class="font-bold text-gray-800 mb-4">🔗 Quick Links</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="attendance.html" class="px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-center font-semibold">
+                            📸 Mark Attendance
+                        </a>
+                        <a href="attendance-records.html" class="px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-center font-semibold">
+                            📊 View Records
+                        </a>
+                        <a href="dashboard.html" class="px-4 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition text-center font-semibold">
+                            🏠 Dashboard
+                        </a>
+                        <a href="index.html" class="px-4 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition text-center font-semibold">
+                            🏡 Home Page
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cadets = [
+            'Cadet Rajesh Kumar', 'Cadet Priya Singh', 'Cadet Amit Patel',
+            'Cadet Shreya Sharma', 'Cadet Vikram Singh', 'Cadet Neha Gupta',
+            'Cadet Arjun Das', 'Cadet Aisha Khan', 'Cadet Rohan Verma',
+            'Cadet Diya Nair', 'Cadet Kunal Joshi', 'Cadet Ananya Mehta',
+            'Cadet Siddharth Roy', 'Cadet Zara Patel', 'Cadet Akash Singh'
+        ];
+
+        const periods = ['Period 1', 'Period 2', 'Period 3', 'Period 4', 'PT', 'Evening'];
+        const units = ['A', 'B', 'C', 'D'];
+
+        // Initialize cadet roster
+        function initRoster() {
+            const roster = cadets.map((name, index) => ({
+                id: index + 1,
+                name: name,
+                enrollmentNo: `NCC${2024001 + index}`,
+                unit: units[index % 4]
+            }));
+            localStorage.setItem('nccCadetRoster', JSON.stringify(roster));
+        }
+
+        function generateSampleData() {
+            initRoster();
+            
+            // Single attendance record
+            const record = {
+                date: new Date().toISOString().split('T')[0],
+                period: 'Period 1',
+                unit: 'A',
+                timestamp: new Date().toISOString(),
+                presentCount: 13,
+                absentCount: 2,
+                detailedAttendance: {
+                    present: cadets.slice(0, 13).map((name, i) => ({
+                        id: i + 1,
+                        name: name,
+                        confidence: (90 + Math.random() * 10).toFixed(1)
+                    })),
+                    absent: cadets.slice(13, 15).map((name, i) => ({
+                        id: 13 + i + 1,
+                        name: name
+                    }))
+                },
+                imageData: null
+            };
+
+            localStorage.setItem('nccAttendanceRecords', JSON.stringify([record]));
+            showStatus('1 record created for today!');
+            updateCounts();
+        }
+
+        function generateWeekData() {
+            initRoster();
+            const records = [];
+            
+            for (let day = 0; day < 7; day++) {
+                const date = new Date();
+                date.setDate(date.getDate() - day);
+                const dateStr = date.toISOString().split('T')[0];
+                
+                for (let p = 0; p < 3; p++) {
+                    const presentCount = 13 + Math.floor(Math.random() * 2);
+                    const absentCount = 15 - presentCount;
+                    
+                    records.push({
+                        date: dateStr,
+                        period: periods[p],
+                        unit: units[p % 4],
+                        timestamp: new Date(date.getTime() - p * 3600000).toISOString(),
+                        presentCount: presentCount,
+                        absentCount: absentCount,
+                        detailedAttendance: {
+                            present: cadets.slice(0, presentCount).map((name, i) => ({
+                                id: i + 1,
+                                name: name,
+                                confidence: (88 + Math.random() * 12).toFixed(1)
+                            })),
+                            absent: cadets.slice(presentCount).map((name, i) => ({
+                                id: presentCount + i + 1,
+                                name: name
+                            }))
+                        },
+                        imageData: null
+                    });
+                }
+            }
+
+            localStorage.setItem('nccAttendanceRecords', JSON.stringify(records));
+            showStatus(`21 records created (7 days × 3 periods)!`);
+            updateCounts();
+        }
+
+        function generateMonthData() {
+            initRoster();
+            const records = [];
+            
+            for (let day = 0; day < 30; day++) {
+                const date = new Date();
+                date.setDate(date.getDate() - day);
+                const dateStr = date.toISOString().split('T')[0];
+                
+                if (date.getDay() !== 0 && date.getDay() !== 6) { // Skip weekends
+                    for (let p = 0; p < 4; p++) {
+                        const presentCount = 12 + Math.floor(Math.random() * 3);
+                        const absentCount = 15 - presentCount;
+                        
+                        records.push({
+                            date: dateStr,
+                            period: periods[p],
+                            unit: units[p % 4],
+                            timestamp: new Date(date.getTime() - p * 3600000).toISOString(),
+                            presentCount: presentCount,
+                            absentCount: absentCount,
+                            detailedAttendance: {
+                                present: cadets.slice(0, presentCount).map((name, i) => ({
+                                    id: i + 1,
+                                    name: name,
+                                    confidence: (85 + Math.random() * 15).toFixed(1)
+                                })),
+                                absent: cadets.slice(presentCount).map((name, i) => ({
+                                    id: presentCount + i + 1,
+                                    name: name
+                                }))
+                            },
+                            imageData: null
+                        });
+                    }
+                }
+            }
+
+            localStorage.setItem('nccAttendanceRecords', JSON.stringify(records));
+            showStatus(`${records.length} records created for a month of weekdays!`);
+            updateCounts();
+        }
+
+        function clearData() {
+            if (confirm('🗑️ Are you sure? This will delete all attendance records.')) {
+                localStorage.removeItem('nccAttendanceRecords');
+                localStorage.removeItem('nccCadetRoster');
+                showStatus('All data cleared! 🗑️', 'error');
+                updateCounts();
+            }
+        }
+
+        function showStatus(message, type = 'success') {
+            const status = document.getElementById('status');
+            const text = document.getElementById('statusText');
+            text.textContent = message;
+            status.classList.remove('hidden');
+            if (type === 'error') {
+                status.classList.add('bg-red-50', 'border-red-600');
+                status.classList.remove('bg-green-50', 'border-green-600');
+            }
+            setTimeout(() => status.classList.add('hidden'), 5000);
+        }
+
+        function updateCounts() {
+            const records = JSON.parse(localStorage.getItem('nccAttendanceRecords') || '[]');
+            const roster = JSON.parse(localStorage.getItem('nccCadetRoster') || '[]');
+            
+            let totalPresent = 0, totalAbsent = 0;
+            records.forEach(r => {
+                totalPresent += r.presentCount;
+                totalAbsent += r.absentCount;
+            });
+
+            document.getElementById('recordCount').textContent = records.length;
+            document.getElementById('rosterCount').textContent = roster.length;
+            document.getElementById('totalPresent').textContent = totalPresent;
+            document.getElementById('totalAbsent').textContent = totalAbsent;
+        }
+
+        // Update on page load
+        updateCounts();
+    </script>
+</body>
+</html>

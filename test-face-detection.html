@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Detection Test - NCC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white p-8">
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8">🔍 Face Detection Diagnostic Test</h1>
+        
+        <div class="bg-gray-800 p-6 rounded-lg mb-6">
+            <h2 class="text-xl font-bold mb-4">Step 1: Load Dependencies</h2>
+            <div id="loadStatus" class="space-y-2">
+                <p id="tfStatus">⏳ TensorFlow.js...</p>
+                <p id="faceapiStatus">⏳ face-api.js...</p>
+                <p id="modelStatus">⏳ TinyFaceDetector model...</p>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-lg mb-6">
+            <h2 class="text-xl font-bold mb-4">Step 2: Upload & Test Image</h2>
+            <input type="file" id="imageInput" accept="image/*" class="block mb-4 p-3 bg-gray-700 rounded w-full cursor-pointer">
+            <div id="uploadPreview" class="hidden mb-4">
+                <img id="previewImg" class="w-full rounded border-2 border-blue-500">
+            </div>
+            <button id="detectBtn" disabled class="px-6 py-2 bg-blue-600 rounded hover:bg-blue-700 disabled:opacity-50">
+                🔍 Detect Faces
+            </button>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-lg mb-6">
+            <h2 class="text-xl font-bold mb-4">Step 3: Results</h2>
+            <div id="results" class="space-y-2">
+                <p id="detectionResult" class="text-gray-400">Upload image and click detect...</p>
+            </div>
+            <canvas id="detectionCanvas" class="w-full mt-4 rounded border-2 border-green-500 hidden"></canvas>
+        </div>
+
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h2 class="text-xl font-bold mb-4">🔧 Console Output</h2>
+            <div id="console" class="bg-black p-3 rounded h-64 overflow-y-auto font-mono text-sm space-y-1"></div>
+        </div>
+    </div>
+
+    <!-- Load dependencies in correct order -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+    <script>
+        const consoleDiv = document.getElementById('console');
+        
+        // Intercept console logs
+        const originalLog = console.log;
+        const originalError = console.error;
+        
+        console.log = function(...args) {
+            originalLog(...args);
+            const msg = args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ');
+            const p = document.createElement('p');
+            p.className = 'text-green-400';
+            p.textContent = '> ' + msg;
+            consoleDiv.appendChild(p);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        };
+        
+        console.error = function(...args) {
+            originalError(...args);
+            const msg = args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ');
+            const p = document.createElement('p');
+            p.className = 'text-red-400';
+            p.textContent = '❌ ' + msg;
+            consoleDiv.appendChild(p);
+            consoleDiv.scrollHeight;
+        };
+
+        let modelLoaded = false;
+
+        // Check TensorFlow
+        console.log('🔍 Checking TensorFlow.js...');
+        setTimeout(() => {
+            if (typeof tf !== 'undefined') {
+                document.getElementById('tfStatus').textContent = '✅ TensorFlow.js loaded';
+                console.log('✅ TensorFlow.js is available');
+            } else {
+                document.getElementById('tfStatus').textContent = '❌ TensorFlow.js NOT loaded';
+                console.error('❌ TensorFlow.js not found');
+            }
+        }, 500);
+
+        // Check face-api
+        setTimeout(async () => {
+            if (typeof faceapi !== 'undefined') {
+                document.getElementById('faceapiStatus').textContent = '✅ face-api.js loaded';
+                console.log('✅ face-api.js is available');
+                console.log('Available detectors:', Object.keys(faceapi.nets || {}));
+                
+                // Load model
+                try {
+                    console.log('Loading TinyFaceDetector...');
+                    const MODEL_URL = 'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/weights/';
+                    await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
+                    modelLoaded = true;
+                    document.getElementById('modelStatus').textContent = '✅ TinyFaceDetector loaded';
+                    document.getElementById('detectBtn').disabled = false;
+                    console.log('✅ TinyFaceDetector model loaded successfully');
+                } catch (e) {
+                    document.getElementById('modelStatus').textContent = '❌ Failed to load model';
+                    console.error('❌ Model load error:', e.message);
+                }
+            } else {
+                document.getElementById('faceapiStatus').textContent = '❌ face-api.js NOT loaded';
+                console.error('❌ face-api not found');
+            }
+        }, 1500);
+
+        // Image upload
+        document.getElementById('imageInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                document.getElementById('uploadPreview').classList.remove('hidden');
+                document.getElementById('previewImg').src = event.target.result;
+                console.log('✓ Image uploaded:', file.name, '(' + file.size + ' bytes)');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Detect faces
+        document.getElementById('detectBtn').addEventListener('click', async () => {
+            const img = document.getElementById('previewImg');
+            if (!img.src) {
+                console.error('No image selected');
+                return;
+            }
+
+            if (!modelLoaded) {
+                console.error('Model not loaded yet');
+                return;
+            }
+
+            try {
+                console.log('🔍 Starting face detection...');
+                const detections = await faceapi.detectAllFaces(
+                    img,
+                    new faceapi.TinyFaceDetectorOptions({
+                        inputSize: 416,
+                        scoreThreshold: 0.5
+                    })
+                );
+
+                console.log('✅ Detection complete!');
+                console.log('Found ' + detections.length + ' faces');
+
+                // Display results
+                const resultDiv = document.getElementById('detectionResult');
+                if (detections.length === 0) {
+                    resultDiv.innerHTML = '<p class="text-yellow-400">⚠️ No faces detected. Try a different image or lower the threshold.</p>';
+                } else {
+                    resultDiv.innerHTML = '<p class="text-green-400">✅ Detected ' + detections.length + ' faces!</p>';
+                    detections.forEach((d, i) => {
+                        const conf = (d.detection.score * 100).toFixed(1);
+                        console.log('Face ' + (i+1) + ': confidence ' + conf + '%');
+                        const p = document.createElement('p');
+                        p.className = 'text-blue-400';
+                        p.textContent = 'Face ' + (i+1) + ': ' + conf + '% confidence';
+                        resultDiv.appendChild(p);
+                    });
+                }
+
+                // Draw on canvas
+                const canvas = document.getElementById('detectionCanvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                canvas.classList.remove('hidden');
+                
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+
+                // Draw boxes
+                if (detections.length > 0) {
+                    ctx.strokeStyle = '#00ff00';
+                    ctx.lineWidth = 3;
+                    ctx.font = 'bold 16px Arial';
+                    ctx.fillStyle = '#00ff00';
+
+                    detections.forEach((d, i) => {
+                        const box = d.detection.box;
+                        ctx.strokeRect(box.x, box.y, box.width, box.height);
+                        ctx.fillText('Face ' + (i+1), box.x + 5, box.y - 10);
+                    });
+                }
+
+            } catch (error) {
+                console.error('Detection failed:', error.message);
+                document.getElementById('detectionResult').innerHTML = '<p class="text-red-400">❌ Error: ' + error.message + '</p>';
+            }
+        });
+
+        // Initial log
+        console.log('🚀 Face Detection Test Started');
+        console.log('Waiting for dependencies to load...');
+    </script>
+</body>
+</html>
